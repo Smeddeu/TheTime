@@ -1,14 +1,35 @@
 <!DOCTYPE html>
-<html>
+<html lang="nl">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>De Tijd vandaag</title>
 <script>
-  var d = new Date();
-  var p = n => String(n).padStart(2, '0');
-  var s = p(d.getDate()) + '%2F' + p(d.getMonth() + 1) + '%2F' + d.getFullYear();
-  location.replace('https://bibliotheek.be/krantenarchief?q=De+Tijd&sort=date_desc&facet%5Bsourceid%5D%5B0%5D=3&facet%5Bdate%5D%5B0%5D=' + s + '..' + s);
+  function go() {
+    var d = new Date();
+    var p = n => String(n).padStart(2, '0');
+    var s = p(d.getDate()) + '%2F' + p(d.getMonth() + 1) + '%2F' + d.getFullYear();
+    location.replace('https://bibliotheek.be/krantenarchief?q=De+Tijd&sort=date_desc&facet%5Bsourceid%5D%5B0%5D=3&facet%5Bdate%5D%5B0%5D=' + s + '..' + s);
+  }
+  function ready() {
+    try { localStorage.setItem('ready', '1'); } catch (e) {}
+    go();
+  }
+  // Opent de pagina met ?reset, dan verschijnt de instelpagina opnieuw
+  if (location.search.indexOf('reset') !== -1) {
+    try { localStorage.removeItem('ready'); } catch (e) {}
+    history.replaceState(null, '', location.pathname);
+  }
+  var isReady = false;
+  try { isReady = localStorage.getItem('ready') === '1'; } catch (e) {}
+  if (isReady) go();
 </script>
 </head>
-<body>Even geduld…</body>
+<body style="font-family:sans-serif;text-align:center;padding:2em">
+  <h2>De Tijd vandaag</h2>
+  <p>Voeg deze pagina eerst toe aan je startscherm:<br>
+  Edge-menu (drie puntjes) → <b>Toevoegen aan telefoon</b>.</p>
+  <p>Tik daarna op de knop hieronder.</p>
+  <button onclick="ready()" style="font-size:1.2em;padding:0.7em 1.2em">Toegevoegd, ga naar De Tijd</button>
+</body>
 </html>
