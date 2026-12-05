@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>De Tijd vandaag</title>
+<script>
+  var d = new Date();
+  var p = n => String(n).padStart(2, '0');
+  var s = p(d.getDate()) + '%2F' + p(d.getMonth() + 1) + '%2F' + d.getFullYear();
+  location.replace('https://bibliotheek.be/krantenarchief?q=De+Tijd&sort=date_desc&facet%5Bsourceid%5D%5B0%5D=3&facet%5Bdate%5D%5B0%5D=' + s + '..' + s);
+</script>
+</head>
+<body>Even geduld…</body>
+</html>
