@@ -16,6 +16,7 @@
     go();
   }
   // Opent de pagina met ?reset, dan verschijnt de instelpagina opnieuw
+  // https://smeddeu.github.io/TheTime/?reset
   if (location.search.indexOf('reset') !== -1) {
     try { localStorage.removeItem('ready'); } catch (e) {}
     history.replaceState(null, '', location.pathname);
@@ -30,6 +31,7 @@
   <p>Voeg deze pagina eerst toe aan je startscherm:<br>
   Edge-menu (drie puntjes) → <b>Toevoegen aan telefoon</b>.</p>
   <p>Tik daarna op de knop hieronder.</p>
+  <p>Greetz Smeddeu</p>
   <button onclick="ready()" style="font-size:1.2em;padding:0.7em 1.2em">Toegevoegd, ga naar De Tijd</button>
 </body>
 </html>
